@@ -1,0 +1,42 @@
+name = "maison-cake-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Local development defaults (never place secrets here)
+[vars]
+ENVIRONMENT = "development"
+ALLOWED_ORIGIN = "http://localhost:3000"
+MAX_BODY_BYTES = "131072"
+CLOUDINARY_FOLDER_ROOT = "maison-cake"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "maison-cake-db-dev"
+database_id = "REPLACE_WITH_DEV_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[env.production]
+name = "maison-cake-api-prod"
+# Recommended for same-origin cookies (`SameSite=Lax`): bind your custom domain `/api/*` route:
+# routes = [{ pattern = "maisoncake.com/api/*", zone_name = "maisoncake.com" }]
+
+[env.production.vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGIN = "https://REPLACE_WITH_YOUR_PAGES_OR_CUSTOM_DOMAIN"
+MAX_BODY_BYTES = "131072"
+CLOUDINARY_FOLDER_ROOT = "maison-cake"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "maison-cake-db-prod"
+database_id = "REPLACE_WITH_PROD_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Required Cloudflare Worker Secrets (configure ONLY via `wrangler secret put` — never commit):
+# - SESSION_SIGNING_SECRET : High-entropy 32+ byte random string for HMAC token hashing
+# - ADMIN_SETUP_SECRET     : One-time secret used solely by infrastructure owner for /api/setup/admin
+# - CLOUDINARY_CLOUD_NAME  : Your Cloudinary Cloud Name
+# - CLOUDINARY_API_KEY     : Your Cloudinary API Key
+# - CLOUDINARY_API_SECRET  : Your Cloudinary API Secret (NEVER exposed to frontend)
+
